@@ -27,6 +27,9 @@ enum Leitner {
             card.box = 1
         }
         let days = intervalDays(forBox: card.box)
-        card.dueDate = Calendar.current.date(byAdding: .day, value: days, to: now) ?? now
+        // Due dates are whole days: a card due on a given date is playable
+        // from the start of that day, not from the time it was graded.
+        let targetDay = Calendar.current.date(byAdding: .day, value: days, to: now) ?? now
+        card.dueDate = Calendar.current.startOfDay(for: targetDay)
     }
 }

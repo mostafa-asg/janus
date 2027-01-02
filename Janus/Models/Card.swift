@@ -42,7 +42,12 @@ struct Card: Codable, Hashable, Identifiable {
     var lastReviewedAt: Date?
     var createdAt: Date = Date()
 
-    var isDue: Bool { dueDate <= Date() }
+    /// Due for the whole calendar day of `dueDate`, so cards graded before
+    /// this fix (with a time-of-day in their due date) also appear in the
+    /// morning of their due day.
+    var isDue: Bool {
+        Calendar.current.startOfDay(for: dueDate) <= Date()
+    }
 }
 
 /// The JSON embedded in each PNG's `flummi-card` text chunk.
